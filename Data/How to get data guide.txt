@@ -1,0 +1,10 @@
+Go to 
+https://physionet.org/content/ptb-xl/1.0.3/
+Download the Zip file
+https://physionet.org/content/ptb-xl/get-zip/1.0.3/
+Steps:
+1.Extract the Zip
+2.Open the extracted folder
+3.You will see a folder inside this extracted folder
+4.Rename this folder to PTB-XL
+5.Paste this PTB-XL inside the Data folder of downloaded GitHub repo.
