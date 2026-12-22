@@ -1,0 +1,25 @@
+MODEL
+=====
+
+Candidate1CNN(
+  (features): Sequential(
+    (0): Conv1d(12, 32, kernel_size=(7,), stride=(1,), padding=(3,))
+    (1): BatchNorm1d(32, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    (2): ReLU()
+    (3): MaxPool1d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)
+    (4): Conv1d(32, 64, kernel_size=(7,), stride=(1,), padding=(3,))
+    (5): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    (6): ReLU()
+    (7): MaxPool1d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)
+  )
+  (pool): AdaptiveAvgPool1d(output_size=1)
+  (classifier): Sequential(
+    (0): Linear(in_features=64, out_features=512, bias=True)
+    (1): ReLU()
+    (2): Linear(in_features=512, out_features=5, bias=True)
+  )
+)
+
+Total parameters: 53157
+Trainable parameters: 53157
+Approx FP32 parameter size: 0.2028 MB

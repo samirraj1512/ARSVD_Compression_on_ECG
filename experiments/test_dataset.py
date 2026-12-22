@@ -1,11 +1,15 @@
+
 from src.dataset import PTBXL, CLASS_NAMES
+from src.splits import create_splits
 
-DATA_DIR = r"C:\Users\Samir\Desktop\BTP\Data\PTB-XL"
 
-dataset = PTBXL(DATA_DIR)
+DATA_DIR = "Data/PTB-XL"
 
-ecg = dataset.load_ecg(1)
-labels = dataset.get_labels(1)
+train_df, val_df, test_df = create_splits(DATA_DIR)
+
+dataset = PTBXL(train_df, DATA_DIR)
+
+ecg, labels = dataset[0]
 
 print("ECG shape:", ecg.shape)
 print("Labels:", labels)

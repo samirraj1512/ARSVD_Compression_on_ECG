@@ -1,12 +1,19 @@
+from src.dataset import PTBXL, CLASS_NAMES
 from src.splits import create_splits
 
 
-DATA_DIR = r"C:\Users\Samir\Desktop\BTP\Data\PTB-XL"
+DATA_DIR = "Data/PTB-XL"
 
 train_df, val_df, test_df = create_splits(DATA_DIR)
 
-print("Train:", len(train_df))
-print("Validation:", len(val_df))
-print("Test:", len(test_df))
+dataset = PTBXL(train_df, DATA_DIR)
 
-print("\nTotal:", len(train_df) + len(val_df) + len(test_df))
+ecg, labels = dataset[0]
+
+print("ECG shape:", ecg.shape)
+print("Labels:", labels)
+
+print("Active classes:")
+for name, value in zip(CLASS_NAMES, labels):
+    if value == 1:
+        print(" ", name)

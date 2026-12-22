@@ -1,0 +1,16 @@
+{
+    "data_dir": "Data/PTB-XL(up)",
+    "stats_file": "results/normalization_stats.npz",
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "max_epochs": 20,
+    "patience": 4,
+    "seed": 42,
+    "model": "Candidate1CNN",
+    "loss": "BCEWithLogitsLoss",
+    "optimizer": "Adam",
+    "selection_metric": "validation_macro_f1",
+    "threshold": 0.5,
+    "normalization": "per-lead training-set mean/std",
+    "resume": false
+}

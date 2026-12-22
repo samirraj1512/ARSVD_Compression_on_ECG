@@ -1,0 +1,14 @@
+{
+  "exp": "EXP-01",
+  "model": "xresnet1d101",
+  "best_val_auroc": 0.9252,
+  "test_macro_auroc": 0.9191,
+  "per_class_auroc": {
+    "NORM": 0.9455,
+    "MI": 0.9302,
+    "CD": 0.8941,
+    "HYP": 0.8974,
+    "STTC": 0.9281
+  },
+  "phase0_pass": false
+}

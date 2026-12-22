@@ -1,5 +1,15 @@
 # Adaptive-Rank SVD ECG Classification
 
+## PTB-XL compression experiments
+
+The BTP studies rank allocation in XResNet1d101 for five-label ECG classification on PTB-XL. The Colab workflow starts in [session_startup.py](src/session_startup.py). The phase scripts in [src](src/) cover spectral analysis, fixed-rank and energy-threshold SVD, gradient-weighted CWAS, and the final ablation.
+
+The [final comparison table](results/ablation_table_final.csv), [Pareto plot](results/pareto_frontier_final.png), and [layer-by-class heatmap](results/layer_class_importance_heatmap.png) summarize the experiments. The reported 10× budget describes the initial rank allocation. The scripts reconstruct dense weights for fine-tuning, which allows rank to grow again.
+
+The [checkpoint index](results/checkpoints.csv) lists individual Drive artifacts by path and byte count, including same-name versions. Dataset files are available from the [project data folder](https://drive.google.com/drive/folders/1dXSbNwZMsbZ6MkGj8hDeDDczAie5V680).
+
+## Original baseline prototype
+
 This repository starts with the **uncompressed reference model** for the BTP:
 
 `ECG beat -> 1-D CNN -> trained checkpoint -> later SVD weight compression`
